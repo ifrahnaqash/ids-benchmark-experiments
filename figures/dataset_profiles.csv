@@ -1,0 +1,6 @@
+Dataset,Total Samples,Train Samples,Test Samples,Features,Classes,Class Names
+NSL-KDD,"148,515","118,812","29,703",38,5,"DoS, Normal, Probe, R2L, U2R"
+UNSW-NB15,"257,673","175,341","82,332",39,10,"Analysis, Backdoor, DoS, Exploits, Fuzzers..."
+CIC-IDS2017,"2,830,743","2,264,594","566,149",78,15,"BENIGN, Bot, DDoS, DoS GoldenEye, DoS Hulk..."
+BoT-IoT,"3,668,522","2,934,817","733,705",31,5,"DDoS, DoS, Normal, Reconnaissance, Theft"
+ToN-IoT,"211,043","168,834","42,209",16,10,"backdoor, ddos, dos, injection, mitm..."

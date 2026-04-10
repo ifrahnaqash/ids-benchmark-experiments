@@ -1,0 +1,35 @@
+\begin{table*}[htbp]
+\caption{Benchmarking Results: ML and DL Models Across IDS Datasets}
+\label{tab:results}
+\centering
+\begin{tabular}{llcccccr}
+\hline
+\textbf{Dataset} & \textbf{Model} & \textbf{Acc.} & \textbf{Macro-F1} & \textbf{W-F1} & \textbf{Prec.} & \textbf{Rec.} & \textbf{Time (s)} \\
+\hline
+  \multirow{4}{*}{NSL-KDD} & RandomForest & 0.9946 & 0.9186 & 0.9945 & 0.9607 & 0.8904 & 1 \\
+   & XGBoost & 0.9944 & \textbf{0.9547} & 0.9945 & 0.9311 & 0.9825 & 10 \\
+   & CNN & 0.9460 & 0.7259 & 0.9549 & 0.6967 & 0.9187 & 193 \\
+   & LSTM & 0.8740 & 0.6450 & 0.8971 & 0.6214 & 0.8558 & 872 \\
+\hline
+  \multirow{4}{*}{UNSW-NB15} & RandomForest & 0.7491 & 0.4991 & 0.7821 & 0.5256 & 0.5366 & 2 \\
+   & XGBoost & 0.6832 & \textbf{0.5065} & 0.7373 & 0.5110 & 0.6321 & 21 \\
+   & CNN & 0.5992 & 0.3780 & 0.6734 & 0.4199 & 0.5552 & 471 \\
+   & LSTM & 0.5641 & 0.3426 & 0.6463 & 0.4020 & 0.5236 & 2331 \\
+\hline
+  \multirow{4}{*}{CIC-IDS2017} & RandomForest & 0.9987 & 0.8803 & 0.9986 & 0.9066 & 0.8654 & 111 \\
+   & XGBoost & 0.9988 & \textbf{0.8859} & 0.9988 & 0.8751 & 0.9008 & 252 \\
+   & CNN & 0.7579 & 0.1288 & 0.7628 & 0.1184 & 0.1874 & 1167 \\
+   & LSTM & 0.8482 & 0.3791 & 0.8859 & 0.3173 & 0.8529 & 56405 \\
+\hline
+  \multirow{4}{*}{BoT-IoT} & RandomForest & 1.0000 & 0.9925 & 1.0000 & 0.9979 & 0.9875 & 133 \\
+   & XGBoost & 1.0000 & \textbf{1.0000} & 1.0000 & 1.0000 & 1.0000 & 81 \\
+   & CNN & 0.9883 & 0.6755 & 0.9886 & 0.6358 & 0.9380 & 3462 \\
+   & LSTM & 0.9939 & 0.7406 & 0.9941 & 0.7005 & 0.9684 & 14172 \\
+\hline
+  \multirow{4}{*}{ToN-IoT} & RandomForest & 0.9887 & \textbf{0.9666} & 0.9888 & 0.9634 & 0.9703 & 1 \\
+   & XGBoost & 0.9889 & 0.9649 & 0.9892 & 0.9538 & 0.9818 & 19 \\
+   & CNN & 0.2352 & 0.0802 & 0.1519 & 0.1175 & 0.1595 & 28 \\
+   & LSTM & 0.7991 & 0.7561 & 0.8159 & 0.7624 & 0.8197 & 1062 \\
+\hline
+\end{tabular}
+\end{table*}

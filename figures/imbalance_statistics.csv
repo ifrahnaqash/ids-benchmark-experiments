@@ -1,0 +1,6 @@
+Dataset,Majority Class,Majority Count,Minority Class,Minority Count,Imbalance Ratio (IR)
+NSL-KDD,Normal,"61,765",U2R,86,718:1
+UNSW-NB15,Normal,"56,000",Worms,130,431:1
+CIC-IDS2017,BENIGN,"1,818,477",Heartbleed,9,202053:1
+BoT-IoT,DDoS,"1,541,299",Theft,63,24465:1
+ToN-IoT,normal,"40,000",mitm,834,48:1
