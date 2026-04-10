@@ -155,7 +155,7 @@ If you use this code, please cite:
              From Benchmark Limitations to Design Guidelines},
   author  = {Sanober, Ifrah and Mir, Roohie Naaz},
   journal = {Turkish Journal of Electrical Engineering and Computer Sciences},
-  year    = {2025},
+  year    = {2026},
   note    = {Under review}
 }
 ```
