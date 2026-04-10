@@ -61,7 +61,7 @@ pd.concat(dfs).to_csv('data/cicids2017/merged.csv', index=False)
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/ids-benchmark-experiments
+git clone https://github.com/ifrahnaqash/ids-benchmark-experiments
 cd ids-benchmark-experiments
 pip install -r requirements.txt
 ```
