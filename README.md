@@ -112,9 +112,9 @@ These standalone scripts support the data-split robustness analysis (Section III
 
 | Script | Purpose | Paper Reference |
 |---|---|---|
-| `02b_variance.py` | Re-evaluates RF and XGBoost across five independent stratified splits and reports mean ± std macro-F1, confirming results are stable rather than artefacts of a single partition | §III (Robustness), Table 7 |
-| `deduplicate.py` | Detects and removes exact-duplicate flows per class from the raw pilot capture; reports per-class duplication rates | §VI.B, Table 4 |
-| `pilot_evaluation.py` | Performs the two-part leakage audit (identifier exclusion + single-feature discriminative test) and evaluates RF/XGBoost on the deduplicated pilot dataset with repeated-seed variance | §VI.D–E, Tables 5–6 |
+| `02b_variance.py` | Re-evaluates RF and XGBoost across five independent stratified splits and reports mean ± std macro-F1, confirming results are stable rather than artefacts of a single partition | SIII (Robustness), Table 7 |
+| `deduplicate.py` | Detects and removes exact-duplicate flows per class from the raw pilot capture; reports per-class duplication rates | SVI.B, Table 4 |
+| `pilot_evaluation.py` | Performs the two-part leakage audit (identifier exclusion + single-feature discriminative test) and evaluates RF/XGBoost on the deduplicated pilot dataset with repeated-seed variance | SVI.D–E, Tables 5–6 |
 
 **Usage:**
 
