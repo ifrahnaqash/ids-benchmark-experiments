@@ -27,8 +27,8 @@ This repository contains the complete experimental pipeline used to benchmark fo
 │   ├── 03_dl_models.ipynb             ← 1D-CNN + LSTM experiments (HPC recommended)
 │   └── 04_results_analysis.ipynb      ← Aggregate results, paper figures, LaTeX table
 ├── 02b_variance.py                    ← Multi-seed variance for RF & XGBoost (5 splits)
-├── group_aware_split.py               ← Duplicate-safe (group-aware) split: twin rates + ΔMacro-F1
-├── metrics_mcc_prauc.py               ← MCC and PR-AUC from the benchmark confusion matrices
+├── 02c_groupaware.py                  ← Duplicate-safe (group-aware) split: twin rates + ΔMacro-F1
+├── 02d_extra_metrics.py               ← MCC and PR-AUC on the frozen Table 3 test split
 ├── deduplicate.py                     ← Per-class duplicate detection & removal
 ├── pilot_evaluation.py                ← Three-part leakage audit + RF/XGBoost on the pilot dataset
 ├── results/                           ← Auto-created: metrics JSON/CSV + variance results
@@ -39,7 +39,7 @@ This repository contains the complete experimental pipeline used to benchmark fo
 └── README.md
 ```
 
-> Note: `group_aware_split.py` and `metrics_mcc_prauc.py` are the two scripts added in this revision. Rename the rows above to match your actual filenames if they differ.
+> Note: `02c_groupaware.py` and `02d_extra_metrics.py` are the two scripts added in this revision, following the existing `02b_variance.py` naming.
 
 ---
 
@@ -117,8 +117,8 @@ These standalone scripts support the benchmark robustness and metric analysis (S
 | Script | Purpose | Paper Reference |
 |---|---|---|
 | `02b_variance.py` | Re-evaluates RF and XGBoost across five independent stratified splits and reports mean ± std macro-F1, confirming results are stable rather than artefacts of a single partition | Section 3.5; Table 4 |
-| `group_aware_split.py` | Groups exact-duplicate feature vectors so no identical record spans the train/test boundary, then reports the per-dataset twin rate and the change in XGBoost macro-F1 under group-aware splitting; quantifies the contribution of exact-duplicate leakage to benchmark scores | Section 3.5; Table 5 (also the group-aware part of the pilot leakage audit, Section 6.5) |
-| `metrics_mcc_prauc.py` | Computes Matthews correlation coefficient and precision-recall AUC from the benchmark confusion matrices, alongside accuracy and macro-F1, to show which metrics reflect true performance under extreme imbalance | Section 3.6; Table 6 |
+| `02c_groupaware.py` | Groups exact-duplicate feature vectors so no identical record spans the train/test boundary, then reports the per-dataset twin rate and the change in RF/XGBoost macro-F1 under group-aware vs stratified splitting; the stratified pass is run at the group-aware test fraction so only the grouping differs, not the split size | Section 3.5; Table 5 (also the group-aware part of the pilot leakage audit, Section 6.5) |
+| `02d_extra_metrics.py` | Inference only. Loads the saved models and the frozen test split and computes the Matthews correlation coefficient and one-vs-rest macro/per-class PR-AUC (with the prevalence baseline), alongside accuracy and macro-F1, to show which metrics reflect true performance under extreme imbalance | Section 3.6; Table 6 |
 | `deduplicate.py` | Detects and removes exact-duplicate flows per class from the raw pilot capture; reports per-class duplication rates | Section 6.2; Table 7 |
 | `pilot_evaluation.py` | Performs the three-part leakage audit (identifier exclusion, single-feature discriminative test, and group-aware exact-duplicate split) and evaluates RF/XGBoost on the deduplicated pilot dataset with repeated-seed variance | Sections 6.5-6.6; Table 8 |
 
@@ -128,11 +128,12 @@ These standalone scripts support the benchmark robustness and metric analysis (S
 # Multi-seed variance on the benchmark datasets (expects processed/*.npz from notebook 01)
 python 02b_variance.py --seeds 5
 
-# Group-aware duplicate-safe split on the benchmark datasets
-python group_aware_split.py
+# Group-aware duplicate-safe split on the benchmark datasets (expects processed/*.npz)
+python 02c_groupaware.py
 
-# MCC and PR-AUC from the benchmark confusion matrices
-python metrics_mcc_prauc.py
+# MCC and PR-AUC on the frozen test split (inference only; expects the saved
+# models from notebook 02 in results/ and processed/*.npz)
+python 02d_extra_metrics.py
 
 # Deduplicate the raw pilot capture
 python deduplicate.py --input pilot_dataset.csv --output pilot_dataset_dedup.csv
@@ -161,7 +162,7 @@ After running all notebooks, the `figures/` directory will contain:
 | `fig_metric_overview.png` | Multi-metric overview per model |
 | `fig_perclass_heatmap_*.png` | Per-class F1 heatmaps per dataset |
 
-Running `02b_variance.py` additionally writes `results/variance_ml.csv` and `results/variance_ml.json` (per-seed and aggregated macro-F1 for RF and XGBoost). `group_aware_split.py` writes per-dataset twin rates and group-aware macro-F1 to `results/`, and `metrics_mcc_prauc.py` writes the MCC and PR-AUC table.
+Running `02b_variance.py` additionally writes `results/variance_ml.csv` and `results/variance_ml.json` (per-seed and aggregated macro-F1 for RF and XGBoost). `02c_groupaware.py` writes `results/groupaware_summary.csv` and `groupaware_raw.json` (per-dataset twin rates and group-aware vs stratified macro-F1), and `02d_extra_metrics.py` writes `results/extra_metrics.csv` and `extra_metrics_full.json` (MCC and macro/per-class PR-AUC).
 
 ---
 
@@ -171,8 +172,8 @@ All random seeds are fixed (`RANDOM_STATE = 42`). Train/test splits are stratifi
 
 Key implementation decisions documented in the notebooks and scripts:
 
-- **Data leakage prevention:** Identifier fields (IP, MAC, port, flow ID) and label-derived columns are excluded prior to training; the scaler is fit only on training data. Leakage is audited in three parts: identifier exclusion, a depth-limited single-feature discriminative probe, and a group-aware split that drives the train/test exact-duplicate twin rate to zero (`group_aware_split.py`, `pilot_evaluation.py`)
-- **Metric robustness:** Accuracy, macro-F1, MCC, and PR-AUC are reported together, since under extreme imbalance accuracy and MCC can be near-perfect while macro-F1 exposes minority-class failure (`metrics_mcc_prauc.py`)
+- **Data leakage prevention:** Identifier fields (IP, MAC, port, flow ID) and label-derived columns are excluded prior to training; the scaler is fit only on training data. Leakage is audited in three parts: identifier exclusion, a depth-limited single-feature discriminative probe, and a group-aware split that drives the train/test exact-duplicate twin rate to zero (`02c_groupaware.py`, `pilot_evaluation.py`)
+- **Metric robustness:** Accuracy, macro-F1, MCC, and PR-AUC are reported together, since under extreme imbalance accuracy and MCC can be near-perfect while macro-F1 exposes minority-class failure (`02d_extra_metrics.py`)
 - **Class imbalance handling:** Balanced class weights for RF; sample weights for XGBoost; class-weighted loss for CNN/LSTM
 - **Rare class handling:** `classification_report` is computed over classes present in the test split only, with absent classes assigned F1=0
 - **Deduplication:** Exact-duplicate flow vectors are removed per class before pilot-dataset evaluation, since volume-based attacks (and repetitive IoT telemetry) produce large numbers of identical flows that would otherwise inflate apparent sample diversity and contaminate train/test splits
